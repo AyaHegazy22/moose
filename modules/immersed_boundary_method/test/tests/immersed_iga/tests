@@ -191,4 +191,14 @@
     expect_err = 'does not support a displaced mesh'
     requirement = 'The finite cell weighting shall report an error on a displaced mesh, because the immersed surface does not move with the mesh.'
   []
+  [too_few_gauss_points]
+    type = RunException
+    input = flower.i
+    recover = false
+    mesh_mode = REPLICATED
+    capabilities = 'mumps'
+    cli_args = 'Executioner/Quadrature/order=FOURTH'
+    expect_err = 'needs 5 Gauss points per direction on cut cells for variables of order 2'
+    requirement = 'The moment rule shall report an error when a cut cell rule has fewer than 2p+1 Gauss points per direction for variables of degree p.'
+  []
 []

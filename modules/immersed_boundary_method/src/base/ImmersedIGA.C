@@ -9,6 +9,7 @@
 
 #include "ImmersedIGA.h"
 #include "FEProblemBase.h"
+#include "NonlinearSystemBase.h"
 #include "BoundaryMeshBuilder.h"
 #include "ImmersedMeshGeometry.h"
 #include "ImmersedCutCellQuadrature.h"
@@ -261,6 +262,7 @@ ImmersedIGA::polygonWeights(CachedWeights & entry, const Elem & elem, const libM
   }
 
   const ImmersedGaussGrid grid(elem, rule);
+  checkGaussPoints(grid.nodes.size());
   std::vector<double> fitted;
   // The loops were validated at setup; a failure here is a degenerate cut, reported per element
   try
@@ -398,6 +400,7 @@ ImmersedIGA::polyhedronWeights(CachedWeights & entry,
   }
 
   const ImmersedGaussGrid grid(elem, rule);
+  checkGaussPoints(grid.nodes.size());
   // A Duffy triangle integral of the lifted trivariate cardinal product requires
   // at least ceil(3*n/2) Gauss points per face direction.
   const auto face_count = (3 * grid.nodes.size() + 1) / 2;
@@ -423,4 +426,26 @@ ImmersedIGA::polyhedronWeights(CachedWeights & entry,
   }
   grid.multipliers(fitted, entry.alpha);
   entry.any_fictitious = true;
+}
+
+void
+ImmersedIGA::checkGaussPoints(const std::size_t n) const
+{
+  // The fit is exact for degree n-1 per direction, and the mass and stiffness integrands of a
+  // degree p basis have degree 2p
+  unsigned int p = 0;
+  for (const auto s : make_range(_fe_problem->numNonlinearSystems()))
+  {
+    const auto & system = _fe_problem->getNonlinearSystemBase(s).system();
+    for (const auto v : make_range(system.n_vars()))
+      p = std::max(p, static_cast<unsigned int>(system.variable_type(v).order.get_order()));
+  }
+  if (n < 2 * p + 1)
+    mooseError("volume_quadrature = moments needs ",
+               2 * p + 1,
+               " Gauss points per direction on cut cells for variables of order ",
+               p,
+               ", but the rule has ",
+               n,
+               ". Raise the quadrature order of the cut cells.");
 }

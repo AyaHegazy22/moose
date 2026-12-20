@@ -99,6 +99,10 @@ private:
   /// An uncut cell uses either the ordinary rule or its uniform fictitious scaling.
   void uniformWeights(CachedWeights & entry, bool inside) const;
 
+  /// Stop if a cut cell rule has fewer than 2p+1 Gauss points per direction for the highest
+  /// variable order p
+  void checkGaussPoints(std::size_t n) const;
+
   /// Fit weighted polygon moments at the existing Gauss points of a Cartesian element.
   void polygonWeights(CachedWeights & entry, const Elem & elem, const libMesh::QBase & rule);
 
