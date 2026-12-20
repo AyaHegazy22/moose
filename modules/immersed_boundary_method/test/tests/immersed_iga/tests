@@ -182,4 +182,13 @@
     abs_zero = 1e-8
     requirement = 'Explicit wall weights consistent with the volume mask shall give the same balanced fields as inherited weights.'
   []
+  [displaced_mesh]
+    type = RunException
+    input = wall.i
+    recover = false
+    mesh_mode = REPLICATED
+    cli_args = "Mesh/displacements='disp_x disp_y' AuxVariables/disp_x/order=FIRST AuxVariables/disp_y/order=FIRST"
+    expect_err = 'does not support a displaced mesh'
+    requirement = 'The finite cell weighting shall report an error on a displaced mesh, because the immersed surface does not move with the mesh.'
+  []
 []

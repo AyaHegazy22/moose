@@ -50,12 +50,10 @@ ImmersedIGAAction::act()
     if (_problem->haveFV())
       mooseError("[ImmersedIGA] supports continuous finite element discretizations only. "
                  "Finite volume variables bypass the finite cell weighting.");
-    // On a displaced mesh, AD objects recompute their quadrature weights from the deformed
-    // geometry after the finite cell weights are applied, so they would integrate over the
-    // fictitious domain as well.
-    if (_problem->haveDisplaced() && _problem->haveADObjects())
-      mooseError("[ImmersedIGA] does not support automatic differentiation objects on a "
-                 "displaced mesh: their quadrature weights would not exclude the fictitious "
-                 "domain.");
+    // The surface is static, so weights on a displaced mesh would be classified against the
+    // undeformed geometry; AD objects would also recompute their weights unmasked.
+    if (_problem->haveDisplaced())
+      mooseError("[ImmersedIGA] does not support a displaced mesh: the immersed surface does not "
+                 "move with the mesh.");
   }
 }
