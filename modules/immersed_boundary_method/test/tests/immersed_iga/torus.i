@@ -12,12 +12,12 @@
 # is active and must not disturb that, since a linear field has no derivative jumps.
 #
 # The rules integrate the faceted surface exactly, so the references are the measures of the
-# triangulation and not those of the smooth torus. For the 32 x 16 surface of torus.stl, written by
+# triangulation and not those of the smooth torus. For the 32 x 16 surface of torus.e, written by
 # make_torus_stl.py, the volume is 1.7201164965 and the area 11.7204074185; the smooth torus has
 # 2 pi^2 R r^2 = 1.7765287922 and 4 pi^2 R r = 11.8435252813.
 [Mesh/surface]
   type = FileMeshGenerator
-  file = torus.stl
+  file = torus.e
   save_with_name = body
 []
 [Mesh/box]

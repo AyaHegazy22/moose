@@ -4,7 +4,7 @@
 # velocity; the box is five radii wide, so the flow is confined.
 [Mesh/surface]
   type = FileMeshGenerator
-  file = sphere.stl
+  file = sphere.e
   save_with_name = body
 []
 [Mesh/box]
