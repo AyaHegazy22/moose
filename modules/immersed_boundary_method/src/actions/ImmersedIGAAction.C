@@ -50,7 +50,7 @@ ImmersedIGAAction::act()
     if (_problem->haveFV())
       mooseError("[ImmersedIGA] supports continuous finite element discretizations only. "
                  "Finite volume variables bypass the finite cell weighting.");
-    // The surface is static, so weights on a displaced mesh would be classified against the
+    // The surface is static, so weights on a displaced mesh would be tested against the
     // undeformed geometry; AD objects would also recompute their weights unmasked.
     if (_problem->haveDisplaced())
       mooseError("[ImmersedIGA] does not support a displaced mesh: the immersed surface does not "
