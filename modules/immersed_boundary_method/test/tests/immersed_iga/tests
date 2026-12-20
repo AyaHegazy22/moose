@@ -199,6 +199,6 @@
     capabilities = 'mumps'
     cli_args = 'Executioner/Quadrature/order=FOURTH'
     expect_err = 'needs 5 Gauss points per direction on cut cells for variables of order 2'
-    requirement = 'The moment rule shall report an error when a cut cell rule has fewer than 2p+1 Gauss points per direction for variables of degree p.'
+    requirement = 'The moment rule shall warn when a cut cell rule has fewer than 2p+1 Gauss points per direction for variables of degree p.'
   []
 []

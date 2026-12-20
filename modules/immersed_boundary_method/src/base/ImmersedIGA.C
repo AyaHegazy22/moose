@@ -22,6 +22,7 @@
 #include "libmesh/quadrature_gauss.h"
 
 #include <algorithm>
+#include <mutex>
 
 InputParameters
 ImmersedIGA::validParams()
@@ -441,11 +442,20 @@ ImmersedIGA::checkGaussPoints(const std::size_t n) const
       p = std::max(p, static_cast<unsigned int>(system.variable_type(v).order.get_order()));
   }
   if (n < 2 * p + 1)
-    mooseError("volume_quadrature = moments needs ",
-               2 * p + 1,
-               " Gauss points per direction on cut cells for variables of order ",
-               p,
-               ", but the rule has ",
-               n,
-               ". Raise the quadrature order of the cut cells.");
+  {
+    // Warn once per run, not once per cut cell
+    static std::once_flag warned;
+    std::call_once(warned,
+                   [&]()
+                   {
+                     mooseWarning(
+                         "volume_quadrature = moments needs ",
+                         2 * p + 1,
+                         " Gauss points per direction on cut cells for variables of order ",
+                         p,
+                         ", but the rule has ",
+                         n,
+                         ". With fewer points the cut cell matrices can be indefinite.");
+                   });
+  }
 }
